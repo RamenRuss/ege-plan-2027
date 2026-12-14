@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Подготовка к ЕГЭ · профиль 2027</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#f4f6f9; --card:#ffffff; --ink:#16233a; --muted:#6b7a90;
+  --navy:#123055; --navy-2:#1d4a7a; --gold:#c7a04a; --line:#e2e8f0;
+  --green:#2e9e6b; --yellow:#d99a1e; --red:#cf4257; --grey:#93a1b3;
+  --shadow:0 1px 2px rgba(16,38,66,.06),0 8px 24px rgba(16,38,66,.06);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 72px}
+
+/* ---------- header ---------- */
+header{
+  background:linear-gradient(135deg,#0e2745 0%,#1d4a7a 60%,#27618f 100%);
+  color:#fff; padding:28px 0 22px; margin-bottom:20px;
+  border-bottom:3px solid var(--gold);
+}
+header .wrap{padding-bottom:0}
+h1{font-size:26px;line-height:1.2;margin:0 0 6px;letter-spacing:-.3px}
+.sub{color:#cfe0f2;font-size:14px;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22);
+  padding:5px 11px; border-radius:999px; font-size:13px; white-space:nowrap;
+}
+.chip b{color:#ffe6ad;font-weight:600}
+
+/* ---------- cards ---------- */
+.card{
+  background:var(--card); border:1px solid var(--line); border-radius:14px;
+  padding:18px 18px 6px; margin:0 0 16px; box-shadow:var(--shadow);
+}
+h2{font-size:17px;margin:0 0 14px;display:flex;align-items:center;gap:9px;letter-spacing:-.2px}
+h2 .ico{font-size:18px;line-height:1}
+h3{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 8px;font-weight:600}
+.note{font-size:13.5px;color:var(--muted);margin:0 0 12px}
+
+/* ---------- progress ---------- */
+.pbar{margin:0 0 14px}
+.pbar .row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;color:var(--muted)}
+.pbar .row b{color:var(--ink);font-variant-numeric:tabular-nums}
+.track{height:9px;background:#eaeff5;border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:99px;transition:width .35s ease;
+  background:linear-gradient(90deg,var(--navy-2),var(--gold))}
+.measure{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 10px}
+.measure label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.measure input{
+  border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;font-size:14px;
+  width:96px;background:#fbfcfe;color:var(--ink)
+}
+input[type=date]{width:150px}
+
+/* ---------- checkbox rows ---------- */
+.list{list-style:none;margin:0 0 14px;padding:0}
+.list li{border-top:1px solid var(--line)}
+.list li:first-child{border-top:none}
+.check{display:flex;gap:11px;align-items:flex-start;padding:9px 2px;cursor:pointer}
+.check input{
+  appearance:none;-webkit-appearance:none;flex:0 0 19px;width:19px;height:19px;margin-top:2px;
+  border:2px solid #c3cfdd;border-radius:6px;background:#fff;cursor:pointer;position:relative;
+  transition:background .15s,border-color .15s
+}
+.check input:checked{background:var(--green);border-color:var(--green)}
+.check input:checked::after{
+  content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;
+  border:solid #fff;border-width:0 2px 2px 0;transform:rotate(43deg)
+}
+.check span{flex:1}
+.check input:checked + span{color:#7b8a9c}
+.katex{font-size:1.02em}
+
+/* ---------- calendar ---------- */
+.week{display:grid;grid-template-columns:22px 46px 108px 1fr 128px;gap:10px;align-items:start;
+  padding:10px 2px;border-top:1px solid var(--line);font-size:14.5px}
+.week:first-of-type{border-top:none}
+.week .num{color:var(--muted);font-variant-numeric:tabular-nums;font-size:13px;padding-top:2px}
+.week .dates{color:var(--muted);font-size:13px;padding-top:2px}
+.week .ctl{color:var(--muted);font-size:12.5px;text-align:right;padding-top:2px}
+.week.done .topic{text-decoration:line-through;color:#8a97a8}
+.week .topic{font-weight:500}
+
+/* ---------- status table ---------- */
+.tasks{width:100%;border-collapse:collapse;font-size:14.5px}
+.tasks th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.05em;
+  color:var(--muted);font-weight:600;padding:0 8px 8px;border-bottom:1px solid var(--line)}
+.tasks td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tasks tr:last-child td{border-bottom:none}
+.tasks .n{color:var(--muted);width:28px}
+select.status{
+  appearance:none;-webkit-appearance:none;font:inherit;font-size:13px;
+  border:1px solid var(--line);border-radius:8px;padding:5px 22px 5px 8px;background:#fbfcfe;color:var(--ink);
+  width:132px;cursor:pointer;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M1 1l4 4 4-4' stroke='%236b7a90' stroke-width='1.5' fill='none' stroke-linecap='round'/></svg>");
+  background-repeat:no-repeat;background-position:right 8px center;
+}
+select.status[data-v="done"]{border-color:#bfe3d3;background-color:#eefaf4;color:#1d7a52}
+select.status[data-v="work"]{border-color:#f2ddae;background-color:#fdf6e7;color:#9a6b12}
+select.status[data-v="fail"]{border-color:#f0c3cb;background-color:#fdf0f2;color:#b0364a}
+
+/* ---------- toolbar ---------- */
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:4px 0 18px}
+button{
+  font:inherit;font-size:13.5px;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:8px 14px;border-radius:9px;cursor:pointer;transition:.15s
+}
+button:hover{border-color:#c3cfdd;background:#f9fbfd}
+button.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+button.primary:hover{background:var(--navy-2);border-color:var(--navy-2)}
+.msg{font-size:13px;color:var(--green);align-self:center}
+
+/* ---------- textarea ---------- */
+textarea{
+  width:100%;min-height:150px;border:1px solid var(--line);border-radius:10px;padding:12px;
+  font:13.5px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;background:#fbfcfe;color:var(--ink);
+  resize:vertical;margin-bottom:12px
+}
+
+/* ---------- misc ---------- */
+.kicker{font-size:13px;color:var(--muted);margin:0 0 14px}
+.warn{border-left:3px solid var(--gold);background:#fdfaf2;padding:10px 14px;border-radius:0 10px 10px 0;
+  font-size:13.5px;margin:0 0 14px;color:#5a4a28}
+footer{color:var(--muted);font-size:12.5px;text-align:center;padding:8px 0 0}
+
+@media (max-width:700px){
+  .week{
+    display:grid;grid-template-columns:22px 1fr;
+    grid-template-areas:"box topic" ". dates" ". ctl";
+    row-gap:2px;column-gap:10px;
+  }
+  .week .check{grid-area:box;padding:0;margin-top:2px}
+  .week .num{display:none}
+  .week .topic{grid-area:topic}
+  .week .dates{grid-area:dates;font-size:12px}
+  .week .ctl{grid-area:ctl;text-align:left;font-size:12px}
+  h1{font-size:22px}
+}
+@media print{
+  body{background:#fff}
+  header{background:#fff;color:#000;border-bottom:2px solid #000}
+  header .sub,.chip{color:#333;border-color:#bbb;background:none}
+  .card{box-shadow:none;border:1px solid #ccc;break-inside:avoid}
+  .toolbar,.msg{display:none}
+  .check input{border-color:#555}
+  a{color:#000}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>Подготовка к ЕГЭ · профильная математика</h1>
+    <p class="sub">Цель 78 баллов = часть 1 (12 заданий) + задача 13 + задача 15</p>
+    <div class="chips">
+      <span class="chip">Старт: <b>14 декабря 2026</b></span>
+      <span class="chip">Экзамен: <b>начало июня 2027</b></span>
+      <span class="chip">Режим: <b>4–4,5 ч/нед</b></span>
+      <span class="chip">До экзамена: <b id="daysLeft">—</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ПРОГРЕСС -->
+  <section class="card">
+    <h2><span class="ico">📊</span> Прогресс</h2>
+
+    <div class="pbar">
+      <div class="row"><span>Задания части 1 в статусе «готово»</span><b id="lblTasks">0 / 12</b></div>
+      <div class="track"><div class="fill" id="barTasks"></div></div>
+    </div>
+
+    <div class="pbar">
+      <div class="row"><span>Пройдено недель</span><b id="lblWeeks">0 / 25</b></div>
+      <div class="track"><div class="fill" id="barWeeks"></div></div>
+    </div>
+
+    <div class="pbar">
+      <div class="row"><span>Формулы наизусть</span><b id="lblFormulas">0 / 51</b></div>
+      <div class="track"><div class="fill" id="barFormulas"></div></div>
+    </div>
+
+    <div class="measure">
+      <label>Последний замер: <input type="number" min="0" max="12" placeholder="0" data-key="lastScore"> / 12</label>
+      <label>Дата: <input type="date" data-key="lastDate"></label>
+    </div>
+
+    <div class="toolbar">
+      <button class="primary" onclick="exportProgress()">⬇ Сохранить прогресс в файл</button>
+      <button onclick="document.getElementById('importFile').click()">⬆ Загрузить прогресс</button>
+      <button onclick="window.print()">🖨 Печать / PDF</button>
+      <button onclick="resetAll()">Сбросить</button>
+      <input type="file" id="importFile" accept=".json" hidden>
+      <span class="msg" id="msg"></span>
+    </div>
+    <p class="note">Прогресс хранится в этом браузере. Чтобы перенести на другое устройство — сохрани файл и загрузи его там.</p>
+  </section>
+
+  <!-- КАЛЕНДАРЬ -->
+  <section class="card">
+    <h2><span class="ico">🗓</span> Календарь · 25 недель</h2>
+    <div id="calendar"></div>
+  </section>
+
+  <!-- СВЕТОФОР -->
+  <section class="card">
+    <h2><span class="ico">🎯</span> Светофор по заданиям части 1</h2>
+    <p class="note">Статус меняется прямо в списке. «Готово» = тест закрыт без ошибок, а не «тема пройдена».</p>
+    <table class="tasks">
+      <thead>
+        <tr><th></th><th>Тема</th><th class="ctl-cell">Статус</th></tr>
+      </thead>
+      <tbody id="taskRows"></tbody>
+    </table>
+  </section>
+
+  <!-- ФОРМУЛЫ -->
+  <section class="card">
+    <h2><span class="ico">🧠</span> Формулы наизусть</h2>
+    <p class="note">Галочка — только если вспомнил с первого раза, без подсказки.</p>
+    <div id="formulas"></div>
+  </section>
+
+  <!-- НАВЫКИ -->
+  <section class="card">
+    <h2><span class="ico">🛠</span> Навыки на экзамене</h2>
+    <ul class="list" id="skills"></ul>
+  </section>
+
+  <!-- ТЕТРАДЬ -->
+  <section class="card">
+    <h2><span class="ico">📕</span> Тетрадь ошибок</h2>
+    <p class="note">Формат: дата · № задания · тема · что сделал не так · правильный ход. Причины: Ф формула · А арифметика · У условие · Ч чертёж · С стратегия.</p>
+    <textarea data-key="errors" placeholder="12.12 · №9 · текстовая · перепутал время и путь · V = S/t, проверить единицы [А]"></textarea>
+  </section>
+
+  <!-- ЭКЗАМЕН -->
+  <section class="card">
+    <h2><span class="ico">⏰</span> День экзамена · 235 минут</h2>
+    <ul class="list" id="exam"></ul>
+  </section>
+
+  <!-- ТОЧКИ РЕШЕНИЯ -->
+  <section class="card">
+    <h2><span class="ico">🚦</span> Точки решения</h2>
+    <ul class="list" id="milestones"></ul>
+    <p class="warn">Если на неделе 20 меньше 10 из 12 — задача 15 отменяется, задача 13 обязательна: $10 + 2 = 12$ первичных $= 70$ баллов.</p>
+  </section>
+
+  <footer>ЕГЭ профиль 2027 · файл работает офлайн, кроме отрисовки формул</footer>
+</div>
+
+<script>
+/* ---------------- данные ---------------- */
+const WEEKS = [
+  ["1","14–20 дек","Диагностика: демоверсия + честный замер","__/12"],
+  ["2","21–27 дек","База: проценты, дроби, степени, корни","тест 15/40 мин"],
+  ["3","28 дек–3 янв","Логарифмы, преобразования · лёгкая","8 заданий"],
+  ["4","4–10 янв","Линейные, квадратные, системы","12/45 мин"],
+  ["5","11–17 янв","Планиметрия: треугольники","8/30 мин"],
+  ["6","18–24 янв","Планиметрия: четырёхугольники, площади","8/30 мин"],
+  ["7","25–31 янв","Планиметрия: окружность, углы, подобие","10/40 мин"],
+  ["8","1–7 фев","Векторы: длина, скалярное произведение","8/25 мин"],
+  ["9","8–14 фев","Стереометрия: объёмы, площади, подобие","8/30 мин"],
+  ["10","15–21 фев","Вероятность: классическая, «хотя бы один»","10/25 мин"],
+  ["11","22–28 фев","Вероятность: сложные события","10/25 мин"],
+  ["12","1–7 мар","Уравнения: иррациональные, показательные","10/45 мин"],
+  ["13","8–14 мар","Уравнения: логарифмические, тригонометрические","10/45 мин"],
+  ["14","15–21 мар","Прикладные задачи","8/30 мин"],
+  ["15","22–28 мар","Текстовые: движение, работа","6/40 мин"],
+  ["16","29 мар–4 апр","Текстовые: проценты, сплавы","6/40 мин"],
+  ["17","5–11 апр","Производная: график f′","10/30 мин"],
+  ["18","12–18 апр","Производная: график f, касательная","10/30 мин"],
+  ["19","19–25 апр","Наибольшее и наименьшее значение","10/40 мин"],
+  ["20","26 апр–2 май","Сборка: 2 части 1 на время","__/12"],
+  ["21","3–9 май","Задача 13: уравнение + отбор корней","2 задачи/60 мин"],
+  ["22","10–16 май","Задача 13: закрепление","1 задача/30 мин"],
+  ["23","17–23 май","Задача 15: неравенство, метод интервалов","1 задача/40 мин"],
+  ["24","24–30 май","2 полных варианта по 235 минут","прогноз"],
+  ["25","31 мая–экзамен","Только карточки, сон, логистика","—"]
+];
+
+const TASKS = [
+  "Планиметрия: треугольники, четырёхугольники, окружность",
+  "Векторы",
+  "Стереометрия: объём, площадь поверхности",
+  "Вероятность классическая",
+  "Вероятность: сложные события",
+  "Уравнения всех типов, ОДЗ, отбор корней",
+  "Производная по графику f′",
+  "Прикладная задача с формулой",
+  "Текстовая: движение, работа, проценты, сплавы",
+  "Графики функций, свойства, касательная",
+  "Наибольшее и наименьшее значение",
+  "Сводное задание части 1"
+];
+
+const FORMULAS = [
+  ["Планиметрия · площади", [
+    ["S_{\\triangle} = \\dfrac{1}{2}\\,a\\,h_a", "сторона и высота"],
+    ["S_{\\triangle} = \\dfrac{1}{2}\\,ab\\sin C", "две стороны и угол"],
+    ["S_{\\triangle} = \\sqrt{p(p-a)(p-b)(p-c)},\\; p = \\dfrac{a+b+c}{2}", "Герон"],
+    ["S_{\\text{трап}} = \\dfrac{a+b}{2}\\,h", ""],
+    ["S_{\\text{парал}} = a\\,h_a = ab\\sin\\alpha", ""],
+    ["S_{\\text{ромб}} = \\dfrac{1}{2}\\,d_1 d_2", ""],
+    ["S_{\\text{круг}} = \\pi R^2,\\;\\; C = 2\\pi R", ""],
+    ["S_{\\text{сект}} = \\dfrac{\\alpha}{360^\\circ}\\,\\pi R^2", ""]
+  ]],
+  ["Планиметрия · соотношения", [
+    ["a^2 + b^2 = c^2", "Пифагор"],
+    ["c^2 = a^2 + b^2 - 2ab\\cos C", "косинусов"],
+    ["\\dfrac{a}{\\sin A} = \\dfrac{b}{\\sin B} = \\dfrac{c}{\\sin C} = 2R", "синусов"],
+    ["\\alpha+\\beta+\\gamma = 180^\\circ;\\;\\; 180^\\circ(n-2)", "углы"],
+    ["\\text{вписанный угол} = \\dfrac{1}{2}\\text{ дуги}", ""],
+    ["\\text{касательная} \\perp \\text{радиусу}", ""],
+    ["\\dfrac{S_2}{S_1} = k^2", "подобие"],
+    ["m_c = \\dfrac{c}{2}", "медиана к гипотенузе"]
+  ]],
+  ["Стереометрия", [
+    ["V_{\\text{призмы}} = S_{\\text{осн}}\\,h", ""],
+    ["V_{\\text{пир}} = \\dfrac{1}{3}\\,S_{\\text{осн}}\\,h", ""],
+    ["V_{\\text{цил}} = \\pi R^2 h", ""],
+    ["V_{\\text{кон}} = \\dfrac{1}{3}\\,\\pi R^2 h", ""],
+    ["V_{\\text{шара}} = \\dfrac{4}{3}\\,\\pi R^3", ""],
+    ["S_{\\text{бок}} = 2\\pi R h,\\;\\; S_{\\text{полн}} = 2\\pi R(R+h)", "цилиндр"],
+    ["S_{\\text{бок}} = \\pi R l,\\;\\; S_{\\text{полн}} = \\pi R(R+l)", "конус"],
+    ["S_{\\text{сферы}} = 4\\pi R^2", ""],
+    ["\\text{рёбра}\\times k:\\; S\\times k^2,\\; V\\times k^3", ""]
+  ]],
+  ["Вероятность", [
+    ["P = \\dfrac{m}{n}", ""],
+    ["P(A+B) = P(A) + P(B)", "несовместные"],
+    ["P(A\\cdot B) = P(A)\\,P(B)", "независимые"],
+    ["P(\\text{хотя бы один}) = 1 - P(\\text{ни одного})", ""]
+  ]],
+  ["Степени и логарифмы", [
+    ["a^m a^n = a^{m+n},\\;\\; \\dfrac{a^m}{a^n} = a^{m-n}", ""],
+    ["(a^m)^n = a^{mn}", ""],
+    ["a^{-n} = \\dfrac{1}{a^n},\\;\\; a^{1/n} = \\sqrt[n]{a}", ""],
+    ["\\log_a (xy) = \\log_a x + \\log_a y", ""],
+    ["\\log_a \\dfrac{x}{y} = \\log_a x - \\log_a y", ""],
+    ["\\log_a b = \\dfrac{\\log_c b}{\\log_c a}", ""],
+    ["a^{\\log_a b} = b", ""]
+  ]],
+  ["Производная", [
+    ["(x^n)' = n\\,x^{n-1}", ""],
+    ["(\\sin x)' = \\cos x,\\;\\; (\\cos x)' = -\\sin x", ""],
+    ["(e^x)' = e^x,\\;\\; (\\ln x)' = \\dfrac{1}{x}", ""],
+    ["(\\sqrt{x})' = \\dfrac{1}{2\\sqrt{x}}", ""],
+    ["f' > 0 \\Rightarrow f \\text{ возрастает}", ""],
+    ["f' = 0 \\text{ и смена знака} \\Rightarrow \\text{экстремум}", ""],
+    ["f'(x_0) = \\operatorname{tg}\\alpha = k", "касательная"]
+  ]],
+  ["Тригонометрия и квадратное", [
+    ["\\sin^2 x + \\cos^2 x = 1", ""],
+    ["\\operatorname{tg} x = \\dfrac{\\sin x}{\\cos x}", ""],
+    ["\\sin 30^\\circ = \\dfrac{1}{2},\\; \\sin 45^\\circ = \\dfrac{\\sqrt{2}}{2},\\; \\sin 60^\\circ = \\dfrac{\\sqrt{3}}{2}", ""],
+    ["\\cos 30^\\circ = \\dfrac{\\sqrt{3}}{2},\\; \\cos 45^\\circ = \\dfrac{\\sqrt{2}}{2},\\; \\cos 60^\\circ = \\dfrac{1}{2}", ""],
+    ["\\sin 2x = 2\\sin x\\cos x", ""],
+    ["\\cos 2x = \\cos^2 x - \\sin^2 x", ""],
+    ["D = b^2 - 4ac,\\;\\; x_{1,2} = \\dfrac{-b \\pm \\sqrt{D}}{2a}", ""],
+    ["x_1 + x_2 = -\\dfrac{b}{a},\\;\\; x_1 x_2 = \\dfrac{c}{a}", "Виета"]
+  ]]
+];
+
+const SKILLS = [
+  "7-минутное правило: не идёт — иду дальше",
+  "Два прохода по части 1",
+  "Перенос ответов в бланк без ошибок",
+  "Подстановка ответа в исходное условие",
+  "Прикидка по чертежу",
+  "Проверка границ: вероятность ∈ [0;1], |sin| ≤ 1",
+  "Оценка порядка ответа",
+  "Второй способ проверки для задач 8 и 11",
+  "Тетрадь ошибок ведётся каждую неделю",
+  "Карточки — 5 минут в день"
+];
+
+const EXAM = [
+  "0–5 мин — заполнить титул, разложиться",
+  "5–45 мин — первый проход: только очевидное",
+  "45–85 мин — второй проход, максимум 7 минут на задание",
+  "85–95 мин — перенос в бланк, проверка арифметики",
+  "95–135 мин — задача 13",
+  "135–175 мин — задача 15",
+  "175–215 мин — перепроверка части 1 с нуля",
+  "215–235 мин — резерв"
+];
+
+const MILESTONES = [
+  "Неделя 4 — от 4 из 12",
+  "Неделя 9 — от 7 из 12",
+  "Неделя 16 — от 10 из 12",
+  "Неделя 20 — 12 из 12 за 85 минут"
+];
+
+/* ---------------- отрисовка ---------------- */
+const cal = document.getElementById('calendar');
+WEEKS.forEach(([n, dates, topic, ctl]) => {
+  const d = document.createElement('div');
+  d.className = 'week';
+  d.dataset.week = n;
+  d.innerHTML = `
+    <label class="check" style="padding:0">
+      <input type="checkbox" data-key="w${n}" data-group="week">
+    </label>
+    <span class="num">${n}</span>
+    <span class="dates">${dates}</span>
+    <span class="topic">${topic}</span>
+    <span class="ctl">${ctl}</span>`;
+  cal.appendChild(d);
+});
+
+const tb = document.getElementById('taskRows');
+TASKS.forEach((t, i) => {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td class="n">${i + 1}</td>
+    <td>${t}</td>
+    <td class="ctl-cell">
+      <select class="status" data-key="t${i + 1}" data-group="task">
+        <option value="">⬜ не начато</option>
+        <option value="work">🟨 в работе</option>
+        <option value="done">🟩 готово</option>
+        <option value="fail">🟥 провал</option>
+      </select>
+    </td>`;
+  tb.appendChild(tr);
+});
+
+const formBox = document.getElementById('formulas');
+let fIdx = 0;
+FORMULAS.forEach(([title, items]) => {
+  const h = document.createElement('h3');
+  h.textContent = title;
+  formBox.appendChild(h);
+  const ul = document.createElement('ul');
+  ul.className = 'list';
+  items.forEach(([tex, hint]) => {
+    fIdx++;
+    const li = document.createElement('li');
+    li.innerHTML = `<label class="check">
+      <input type="checkbox" data-key="f${fIdx}" data-group="formula">
+      <span>$${tex}$${hint ? ` <span style="color:var(--muted);font-size:13px">— ${hint}</span>` : ''}</span>
+    </label>`;
+    ul.appendChild(li);
+  });
+  formBox.appendChild(ul);
+});
+document.getElementById('lblFormulas').textContent = `0 / ${fIdx}`;
+document.querySelector('#lblFormulas').dataset.total = fIdx;
+
+function simpleList(id, arr, prefix, group) {
+  const ul = document.getElementById(id);
+  arr.forEach((t, i) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<label class="check">
+      <input type="checkbox" data-key="${prefix}${i + 1}" data-group="${group}">
+      <span>${t}</span>
+    </label>`;
+    ul.appendChild(li);
+  });
+}
+simpleList('skills', SKILLS, 's', 'skill');
+simpleList('exam', EXAM, 'e', 'exam');
+simpleList('milestones', MILESTONES, 'm', 'milestone');
+
+/* ---------------- состояние ---------------- */
+const KEY = 'ege2027-checklist-v1';
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { state = {}; }
+
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+const boxes = () => [...document.querySelectorAll('input[type=checkbox][data-key]')];
+const selects = () => [...document.querySelectorAll('select[data-key]')];
+const fields = () => [...document.querySelectorAll('input:not([type=checkbox]):not([type=file])[data-key], textarea[data-key]')];
+
+function apply() {
+  boxes().forEach(b => { if (b.dataset.key in state) b.checked = !!state[b.dataset.key]; });
+  selects().forEach(s => { if (s.dataset.key in state) s.value = state[s.dataset.key]; paint(s); });
+  fields().forEach(f => { if (f.dataset.key in state) f.value = state[f.dataset.key]; });
+  recalc();
+}
+
+function paint(s) {
+  s.dataset.v = s.value;
+}
+
+boxes().forEach(b => b.addEventListener('change', () => {
+  state[b.dataset.key] = b.checked; save(); recalc();
+}));
+selects().forEach(s => s.addEventListener('change', () => {
+  state[s.dataset.key] = s.value; save(); paint(s); recalc();
+}));
+fields().forEach(f => f.addEventListener('input', () => {
+  state[f.dataset.key] = f.value; save();
+}));
+
+/* ---------------- подсчёт ---------------- */
+function setBar(barId, lblId, val, total) {
+  const pct = total ? Math.round(val / total * 100) : 0;
+  document.getElementById(barId).style.width = pct + '%';
+  document.getElementById(lblId).textContent = `${val} / ${total}`;
+}
+
+function recalc() {
+  const doneTasks = selects().filter(s => s.dataset.group === 'task' && s.value === 'done').length;
+  setBar('barTasks', 'lblTasks', doneTasks, 12);
+
+  const weeks = boxes().filter(b => b.dataset.group === 'week' && b.checked).length;
+  setBar('barWeeks', 'lblWeeks', weeks, 25);
+
+  const totalF = +document.getElementById('lblFormulas').dataset.total;
+  const f = boxes().filter(b => b.dataset.group === 'formula' && b.checked).length;
+  setBar('barFormulas', 'lblFormulas', f, totalF);
+
+  // зачёркивание пройденных недель
+  document.querySelectorAll('.week').forEach(w => {
+    const cb = w.querySelector('input[type=checkbox]');
+    w.classList.toggle('done', cb.checked);
+  });
+}
+
+/* ---------------- экспорт / импорт ---------------- */
+function exportProgress() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  const d = new Date().toISOString().slice(0, 10);
+  a.href = URL.createObjectURL(blob);
+  a.download = `ege-progress-${d}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  flash('Сохранено');
+}
+
+document.getElementById('importFile').addEventListener('change', ev => {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const data = JSON.parse(r.result);
+      state = Object.assign({}, state, data);
+      save(); apply();
+      flash('Загружено');
+    } catch (e) { flash('Файл не подошёл', true); }
+  };
+  r.readAsText(file);
+  ev.target.value = '';
+});
+
+function resetAll() {
+  if (!confirm('Сбросить весь прогресс на этом устройстве?')) return;
+  state = {}; save(); location.reload();
+}
+
+function flash(text, err) {
+  const m = document.getElementById('msg');
+  m.textContent = text;
+  m.style.color = err ? 'var(--red)' : 'var(--green)';
+  setTimeout(() => { m.textContent = ''; }, 2200);
+}
+
+/* ---------------- счётчик дней ---------------- */
+(function () {
+  const exam = new Date('2027-06-01T00:00:00');
+  const now = new Date();
+  const days = Math.ceil((exam - now) / 86400000);
+  document.getElementById('daysLeft').textContent = days > 0 ? days + ' дн.' : 'финиш';
+})();
+
+/* ---------------- формулы ---------------- */
+document.addEventListener('DOMContentLoaded', () => {
+  apply();
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: '$$', right: '$$', display: false },
+        { left: '$', right: '$', display: false }
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</body>
+</html>
